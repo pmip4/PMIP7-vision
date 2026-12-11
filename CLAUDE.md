@@ -45,6 +45,18 @@ Eight NetCDF files in `synthesis_figure/synthesis_data_files/`, one per variable
 
 `HEX_LAYOUT` in `hex_figure.py` maps each AR6 abbreviation to `(col, row)` offset-grid coordinates. Odd rows are shifted right by half a hex width (pointy-top hexagons). Hexes are placed so each continent forms a contiguous touching cluster; `CONTINENT_LABELS` holds the label positions in plot coordinates.
 
+## Alternative to the hex figure: `precip_signal_comparison.ipynb`
+
+`synthesis_figure/precip_signal_comparison.ipynb` is the current alternative to the hex figure (Dec 2026). It is a plain notebook, the source of truth itself (no builder script); run it from `synthesis_figure/` with `jupyter nbconvert --to notebook --execute --inplace precip_signal_comparison.ipynb`. It ranks the four PMIP4 periods by precipitation signal in each of the **60 IPCC WGI land reference regions v5** (`IPCC-WGI-land-reference-regions-v5.shp`, a refinement of regionmask's 46 AR6 land regions), and overlays hydroclimate proxy sites.
+
+- **Ranking is not just the biggest ensemble-mean change.** Per region and period, using per-model regional means over land cells, it computes |ensemble-mean % change|, model sign agreement, signal-to-noise (|mean| / inter-model std) and area fraction with |change| > 10 %. It ranks the periods on each, and the best *average* rank wins. Ties go to the period closest to the present (`TIE_ORDER`: mid-Holocene → LGM → LIG → mid-Pliocene). Using the mean change alone would flip 12 regions, mostly Saharan regions to LIG, whose % changes blow up over near-zero present-day rain.
+- **LGM ice exclusion** is computed, not hand-picked. `LGM-Ice6_C.VM5a_10min.21ka.nc` (ICE-6G_C, `sftgif`) is block-averaged 6 × 6 onto the 1° model grid. The LGM is dropped from the ranking where ice covers ≥ `ICE_EXCLUDE_THRESHOLD` (0.9) of a region's land, which gives 8 regions: ANA CEN EAN GIC NEN NEU NWN WAN. ICE-6G longitudes are point values from 0°, not cell centres, so the grid-alignment check allows a 1/12° offset.
+- **Proxies**: LIG from `Scussolini_et_al_2019_LIG_Hydroclimate.xlsx` (sheet `Proxy_Database`, lon 0–360, 5 records without coordinates skipped) and mid-Pliocene from `Feng_et_al_2022_Pliocene_Hydroclimate.xlsx` (sheet `Proxy Records`; the `Lat ` header has a trailing space). Both are collapsed to one marker per 1° grid cell. Mid-Holocene and LGM proxies are still to come.
+- **Environment workarounds in `my-cli-py`**: cartopy cannot be imported (no `pyshp`), so the Robinson maps are reprojected with geopandas/pyproj (`ESRI:54030`, edges densified with `segmentize`). regionmask's rasterio backend fails (no `click`), so masks use `method='shapely'`.
+- **Colours** (`PERIOD_COLOURS`): warm → cold, validated colour-blind-safe for maps (all pairs). Keep any change validated the same way.
+- **Outputs** in `output/`: the headline figures `precip_signal_region_rank_proxies.png` (strongest and second-strongest panels) and `..._top.png` (strongest only); the ranking table `precip_signal_ranking_by_region.csv`; plus the ensemble-mean maps, metrics, heatmap and proxy-location maps.
+- **Code style**: for a variant of a short figure, copy the cell rather than factoring it into a function (the user's preference).
+
 ## Open Design Questions
 
 See `synthesis_figure/README.md` for unresolved decisions on: signal/confidence encoding (arrows vs. fill opacity), region subset, and where AR6 regional mean values will ultimately come from for PMIP7 (currently using PMIP4 data as a placeholder).
