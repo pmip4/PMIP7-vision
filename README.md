@@ -26,8 +26,8 @@ _Rationale:_ This manuscript is intended as a position piece to motivate PMIP7. 
 * Some examples on the regional level?
 * Maybe discuss how the model simulations can support insights being drawn from data: [Wharton et al](https://www.nature.com/articles/s41586-024-07655-y) and [Gray et al](https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2023PA004666) as examples?
 
-![Figure 1: Comparing regional climate change sginals across experiments, created using the synthesis code.](synthesis_figure/output/synthesis_hexfig.png)
-[Figure 1: Comparing regional climate change sginals across experiments, created using the synthesis code.](synthesis_figure/output/synthesis_hexfig.png)
+![Figure 1: Comparing regional climate change sginals across experiments, created using the synthesis code.](synthesis_figure/output/precip_signal_region_rank_proxies_top.png)
+[Figure 1: Comparing regional climate change sginals across experiments, created using the synthesis code.](synthesis_figure/output/precip_signal_region_rank_proxies_top.png)
 
 
 ![Figure 2: Scatterplots relating climate indices and modes to global mean temperature change across time periods: after Rehfeld et al 2020](scatterplots/output/scatter_vs_gmt.png)
